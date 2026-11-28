@@ -1,21 +1,30 @@
 # OpenDraw Studio
 
-A semantic wireframing and design studio built on the [@open-draw/canvas](https://github.com/Chandu4221/open-draw-canvas) SDK.
+An AI-native semantic wireframing and design workbench deployed live at [https://open-draw.pages.dev/](https://open-draw.pages.dev/).
 
 > **Status:** Alpha. APIs and document schemas are in active development and subject to change.
 
 ## Features
 
-- **Built on Standalone Canvas SDK:** Powered by `@open-draw/canvas` on npm — a framework-free, batteries-included vector canvas engine with zero runtime dependencies.
 - **Semantic Wireframing:** Platform profiles (Web, Android Native, Flutter, iOS) with dynamic semantic tags, device visibility filters, and visual chip overlays.
-- **Structured Markdown Export:** Hierarchical document export generating Markdown specifications with semantic annotations for AI-assisted implementation.
-- **Pluggable Vector Rendering:** SVG rendering pipeline supporting presentation styles (minimal clean lines and deterministic hand-drawn crayon style) without altering underlying geometry.
-- **Transactional Document State:** Pure document mutations, undo/redo history, and hierarchical parenting.
+- **Structured Markdown Export:** Hierarchical document export generating Markdown specifications and deterministic 80-column ASCII spatial sketches for AI-assisted implementation.
+- **Presentation Styles:** Instant wireframe styles (minimal clean lines, hand-drawn marker, and wax crayon) with deterministic root-level inheritance.
+- **Pure Document Projections:** Machine-readable JSON parity export joined with universal Chip IDs (`#s-xxxx`) for complete AI prompt and codegen alignment.
 
-## Packages
+## Workspace Layout
 
-- **`@open-draw/canvas`**: External dependency on npm (`npm install @open-draw/canvas`). Standalone vector drawing canvas SDK.
-- **Internal Modules**: Proprietary semantics, platform profiles, export prompt compilers, and Studio UI (`apps/studio`).
+- **`packages/profiles` (`@open-draw/profiles`)**: Platform definitions (Web, Android Native, Flutter, iOS) and visual style presets.
+- **`packages/semantics` (`@open-draw/semantics`)**: Semantic wireframing resolution, conflict computation, and hierarchical tree walk.
+- **`packages/export-markdown` (`@open-draw/export-markdown`)**: AI prompt directives, parent-relative Markdown, ASCII sketches, and JSON export.
+- **`packages/ui` (`@open-draw/ui`)**: Shared design tokens, buttons, badges, segmented controls, cards, and toast notification host.
+- **`apps/studio`**: Semantic wireframing and design studio web application deployed to Cloudflare Pages.
+
+## Documentation
+
+- **[Architecture Overview](docs/architecture/overview.md)**: Package hierarchy, responsibilities, and deployment architecture.
+- **[Document Model Contract](docs/contracts/document-model.md)**: Canonical document model, invariants, and Studio plugin data namespaces.
+- **[Project Rules](docs/rules/RULES.md)**: Numbered project rules (`R-001`…`R-045`), code doctrine, and conventions.
+- **[Roadmap](docs/roadmap.md)**: Milestone status and future development.
 
 ## Getting Started
 
