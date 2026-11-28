@@ -28,13 +28,13 @@ External dependencies (such as `@open-draw/canvas`, `react`, and `allotment`) ar
 
 ## 3. Package Responsibilities
 
-| Package | Purpose | Permitted In-Repo Dependencies |
-| :--- | :--- | :--- |
-| **`@open-draw/profiles`** | Target platform vocabularies (`web`, `android-native`, `flutter`, `ios`), device types, and visual style presets | None (pure domain data) |
-| **`@open-draw/semantics`** | Wireframe semantic tag resolution, foreign-tag conflict computation, display name derivation, and hierarchical tree walk (`walkSemanticTree`) | `@open-draw/profiles` |
-| **`@open-draw/export-markdown`** | Structured AI-directed Markdown export, 80-column deterministic ASCII sketch layout, and machine-readable JSON parity export (`exportJson`) | `@open-draw/semantics` |
-| **`@open-draw/ui`** | Reusable UI design tokens, components (buttons, badges, segmented controls, cards, property rows), icons, and toast notification host | External React only; no workspace packages |
-| **`apps/studio`** | Semantic wireframing application mounting the vector canvas with custom renderers, inspector panels, tree outline, and export modals | All workspace packages (`profiles`, `semantics`, `export-markdown`, `ui`) |
+| Package                          | Purpose                                                                                                                                       | Permitted In-Repo Dependencies                                            |
+| :------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------ |
+| **`@open-draw/profiles`**        | Target platform vocabularies (`web`, `android-native`, `flutter`, `ios`), device types, and visual style presets                              | None (pure domain data)                                                   |
+| **`@open-draw/semantics`**       | Wireframe semantic tag resolution, foreign-tag conflict computation, display name derivation, and hierarchical tree walk (`walkSemanticTree`) | `@open-draw/profiles`                                                     |
+| **`@open-draw/export-markdown`** | Structured AI-directed Markdown export, 80-column deterministic ASCII sketch layout, and machine-readable JSON parity export (`exportJson`)   | `@open-draw/semantics`                                                    |
+| **`@open-draw/ui`**              | Reusable UI design tokens, components (buttons, badges, segmented controls, cards, property rows), icons, and toast notification host         | External React only; no workspace packages                                |
+| **`apps/studio`**                | Semantic wireframing application mounting the vector canvas with custom renderers, inspector panels, tree outline, and export modals          | All workspace packages (`profiles`, `semantics`, `export-markdown`, `ui`) |
 
 ## 4. Production Deployment
 
